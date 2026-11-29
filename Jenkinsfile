@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         APP_NAME       = "express-login-ui"
-        IMAGE_NAME     = "nileshsun/express-login-ui"
+        IMAGE_NAME     = "sachinghusinge/express-login-ui"
         CONTAINER_PORT = "3000"
         HOST_PORT      = "3000"
     }
@@ -18,7 +18,7 @@ pipeline {
         stage('Clone Source') {
             steps {
                 git branch: 'main',
-                url: 'https://github.com/nilesh-g/express-login-ui'
+                url: "https://github.com/sachin3337/express-login-ui.git'
             }
         }
 
@@ -46,7 +46,7 @@ pipeline {
         stage('Docker Login') {
 
             environment {
-                DOCKER_CREDS = credentials('DockerHubCreds')
+                DOCKER_CREDS = credentials('DockerHubCreds') // from docker credential
             }
 
             steps {
